@@ -287,45 +287,6 @@ export default function HomePage() {
             </div>
           </Link>
         </div>
-
-        {/* how it works */}
-        <div className="flex flex-wrap gap-x-8 gap-y-5 px-7 py-6 rounded-[26px] bg-[#EAF2DC]">
-          <div className="flex-[1_1_220px] flex items-center gap-[14px]">
-            <div className="flex-none w-11 h-11 rounded-[14px] bg-[#1F2E10] text-[#8CC63F] font-display font-extrabold text-[20px] flex items-center justify-center">
-              1
-            </div>
-            <div>
-              <div className="font-bold text-[15px]">Czytasz zdanie</div>
-              <div className="text-[13px] text-[#3F5A20] mt-0.5">
-                Napisane w nieznanym piśmie
-              </div>
-            </div>
-          </div>
-
-          <div className="flex-[1_1_220px] flex items-center gap-[14px]">
-            <div className="flex-none w-11 h-11 rounded-[14px] bg-[#1F2E10] text-[#8CC63F] font-display font-extrabold text-[20px] flex items-center justify-center">
-              2
-            </div>
-            <div>
-              <div className="font-bold text-[15px]">Wybierasz język</div>
-              <div className="text-[13px] text-[#3F5A20] mt-0.5">
-                Cztery odpowiedzi, jedna dobra
-              </div>
-            </div>
-          </div>
-
-          <div className="flex-[1_1_220px] flex items-center gap-[14px]">
-            <div className="flex-none w-11 h-11 rounded-[14px] bg-[#1F2E10] text-[#8CC63F] font-display font-extrabold text-[20px] flex items-center justify-center">
-              3
-            </div>
-            <div>
-              <div className="font-bold text-[15px]">Gonisz czas</div>
-              <div className="text-[13px] text-[#3F5A20] mt-0.5">
-                10 sekund na każde zdanie
-              </div>
-            </div>
-          </div>
-        </div>
       </main>
     </motion.div>
   );
