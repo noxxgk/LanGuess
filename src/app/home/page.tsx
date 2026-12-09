@@ -49,7 +49,7 @@ export default function HomePage() {
     >
       {/* SIDEBAR */}
       <aside
-        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-0 lg:min-h-screen relative overflow-hidden"
+        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-0 lg:sticky lg:top-0 lg:h-screen lg:self-start relative overflow-hidden"
         style={{ background: 'linear-gradient(170deg, #3A5A1E 0%, #233812 100%)' }}
       >
         <TileWall columns={3} count={42} step={5} offset={1} compact />

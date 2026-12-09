@@ -136,7 +136,7 @@ export default function ProfilePage() {
     <div className="flex flex-wrap min-h-screen bg-[#F5F9EE] font-sans text-[#1F2E10]">
       {/* SIDEBAR */}
       <aside
-        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-0 lg:min-h-screen relative overflow-hidden"
+        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-0 lg:sticky lg:top-0 lg:h-screen lg:self-start relative overflow-hidden"
         style={{ background: 'linear-gradient(170deg, #3A5A1E 0%, #233812 100%)' }}
       >
         <TileWall columns={3} count={42} step={5} offset={4} compact />
