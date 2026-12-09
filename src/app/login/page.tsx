@@ -7,6 +7,81 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { TileWall } from '@/components/TileWall';
 
+function PasswordField({
+  id,
+  label,
+  placeholder,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-[14px] font-bold pl-1">
+        {label}
+      </label>
+      <div className="relative">
+        <input
+          id={id}
+          type={visible ? 'text' : 'password'}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          required
+          className="w-full h-[56px] pl-5 pr-12 rounded-[16px] border-2 border-[#DDE8CC] bg-[#FAFCF6] font-sans text-[16px] text-[#1F2E10] placeholder:text-[#5F7547] focus:outline-none focus:ring-[3px] focus:ring-[#8CC63F] focus:border-[#4B6A28]"
+        />
+        <button
+          type="button"
+          onClick={() => setVisible((prev) => !prev)}
+          aria-label={visible ? 'Ukryj hasło' : 'Pokaż hasło'}
+          className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-[#4B6A28] hover:text-[#1F2E10] transition-colors cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8CC63F]"
+        >
+          {visible ? (
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
+          ) : (
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function LoginPage() {
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
@@ -258,36 +333,22 @@ export default function LoginPage() {
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label htmlFor="password" className="text-[14px] font-bold pl-1">
-                Hasło
-              </label>
-              <input
-                id="password"
-                type="password"
-                placeholder="Min. 8 znaków, cyfra i znak spec."
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="w-full h-[56px] px-5 rounded-[16px] border-2 border-[#DDE8CC] bg-[#FAFCF6] font-sans text-[16px] text-[#1F2E10] placeholder:text-[#5F7547] focus:outline-none focus:ring-[3px] focus:ring-[#8CC63F] focus:border-[#4B6A28]"
-              />
-            </div>
+            <PasswordField
+              id="password"
+              label="Hasło"
+              placeholder="Min. 8 znaków, cyfra i znak spec."
+              value={password}
+              onChange={setPassword}
+            />
 
             {isRegister && (
-              <div className="flex flex-col gap-2">
-                <label htmlFor="password2" className="text-[14px] font-bold pl-1">
-                  Powtórz hasło
-                </label>
-                <input
-                  id="password2"
-                  type="password"
-                  placeholder="Wpisz hasło ponownie"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  required
-                  className="w-full h-[56px] px-5 rounded-[16px] border-2 border-[#DDE8CC] bg-[#FAFCF6] font-sans text-[16px] text-[#1F2E10] placeholder:text-[#5F7547] focus:outline-none focus:ring-[3px] focus:ring-[#8CC63F] focus:border-[#4B6A28]"
-                />
-              </div>
+              <PasswordField
+                id="password2"
+                label="Powtórz hasło"
+                placeholder="Wpisz hasło ponownie"
+                value={confirmPassword}
+                onChange={setConfirmPassword}
+              />
             )}
 
             <button
