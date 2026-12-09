@@ -324,10 +324,6 @@ export default function LoginPage() {
               </Link>
             </div>
           </motion.form>
-
-          <div className="text-[14px] text-[#4B6A28]">
-            Master Languages • Test Knowledge
-          </div>
         </div>
       </div>
     </div>
